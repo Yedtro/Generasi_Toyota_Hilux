@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Pameran virtual delapan generasi Toyota Hilux, dari 1968 sampai sekarang." />
+  <title>Hilux Heritage — Pameran Generasi Toyota Hilux</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="intro-active">
+  <header class="topbar">
+    <a class="brand" id="brandHome" href="#intro">
+      <span class="brand-mark">H</span> HILUX <b>HERITAGE</b>
+    </a>
+    <div class="top-note">VIRTUAL AUTOMOTIVE EXHIBITION <span>•</span> INDONESIA</div>
+  </header>
+
+  <main>
+    <!-- Halaman 1: intro -->
+    <section id="intro" class="screen intro-screen active" aria-label="Halaman pembuka">
+      <video class="intro-background" autoplay muted loop playsinline preload="auto"
+        poster="assets/intro/intro-poster.svg">
+        <source src="assets/intro/intro-background.mp4" type="video/mp4" />
+      </video>
+      <div class="intro-shade"></div>
+
+      <div class="intro-toyota-mark" aria-label="Toyota">
+        <img src="assets/toyota-logo.png" alt="Logo Toyota" />
+      </div>
+
+      <div class="intro-content">
+        <p class="eyebrow">TOYOTA HILUX HERITAGE PRESENTS</p>
+        <h1>Perjalanan sebuah<br /><em>ikon pekerja keras.</em></h1>
+        <p>Delapan generasi. Satu semangat. Sebuah legenda yang terus bergerak.</p>
+        <button type="button" id="startExperience" class="start-button">
+          START <span>↗</span>
+        </button>
+      </div>
+
+      <div class="intro-bottom-note">VIRTUAL AUTOMOTIVE EXHIBITION <span>•</span> INDONESIA</div>
+    </section>
+
+    <!-- Halaman 2: penyambutan. Langit, matahari/bulan, dan gedung diatur script.js mengikuti jam perangkat. -->
+    <section id="welcome" class="screen welcome-screen">
+      <div class="sky" id="sky" aria-hidden="true">
+        <div class="sky-body sky-sun" id="skySun"></div>
+        <div class="sky-body sky-moon" id="skyMoon"></div>
+        <div class="sky-cloud cloud-a"></div>
+        <div class="sky-cloud cloud-b"></div>
+        <div class="sky-cloud cloud-c"></div>
+      </div>
+
+      <div class="hero-copy">
+        <p class="eyebrow">DARI LADANG MENUJU LEGENDA</p>
+        <h1>Perjalanan sebuah<br /><em>ikon pekerja keras.</em></h1>
+        <p class="intro">
+          Saksikan kedatangan keluarga petani sawit, lalu telusuri perjalanan Toyota Hilux dari
+          generasi ke generasi.
+        </p>
+        <div class="scene-hint"><span class="pulse"></span> ADEGAN PENYAMBUTAN DIMULAI</div>
+      </div>
+
+      <div class="arrival-scene">
+        <div class="sun"></div>
+        <div class="city city-far" aria-hidden="true"></div>
+        <div class="city city-near" aria-hidden="true"></div>
+
+        <div class="expo-building">
+          <div class="building-sign">
+            HILUX <strong>EXPO</strong><small>HERITAGE GALLERY</small>
+          </div>
+          <div class="glass-front"><i></i><i></i><i></i><i></i></div>
+          <div class="entrance" id="entrance"></div>
+          <div class="steps"></div>
+        </div>
+
+        <div class="road"><span class="road-line"></span></div>
+
+        <!-- Lalu lintas: mobil melintas di jalan. Model diambil dari assets/cars/generation-01..08.png.
+             Dikendalikan setupTraffic() di script.js; mobil di belakang truk pengunjung berhenti menunggu. -->
+        <div class="traffic" id="traffic" aria-hidden="true">
+          <i class="traffic-probe"></i>
+        </div>
+
+        <!-- Truk tersusun dari bodi + satu gambar ban (assets/hilux-wheel.png) yang dipakai dua kali untuk roda depan dan belakang. -->
+        <div class="truck-wrap" id="truckWrap" aria-label="Toyota Hilux double cabin">
+          <img class="truck-body" src="assets/hilux-body.png" alt="Bodi Toyota Hilux double cabin" />
+          <img class="truck-wheel wheel-front" src="assets/hilux-wheel.png" alt="Roda depan" />
+          <img class="truck-wheel wheel-rear" src="assets/hilux-wheel.png" alt="Roda belakang" />
+          <div class="truck-cargo" aria-hidden="true">🌴 🌴 🌴</div>
+          <span class="truck-shadow"></span>
+        </div>
+
+        <!-- Tiga pengunjung; urutannya sesuai array PEOPLE di script.js. -->
+        <div class="people" id="people">
+          <button class="person person-one" data-person="0" aria-label="Lihat profil Yandi Nawang">
+            <img class="person-profile" src="assets/profile-yandi.jpeg" alt="Foto profil Yandi Nawang" />
+            <span class="person-name">YANDI NAWANG</span><span class="info-dot">i</span>
+          </button>
+          <button class="person person-two" data-person="1" aria-label="Lihat profil Yedtro Yosadrax">
+            <img class="person-profile" src="assets/profile-yedtro.png" alt="Foto profil Yedtro Yosadrax" />
+            <span class="person-name">YEDTRO YOSADRAX</span><span class="info-dot">i</span>
+          </button>
+          <button class="person person-three" data-person="2" aria-label="Lihat profil Virgo BC">
+            <img class="person-profile" src="assets/profile-virgo.jpeg" alt="Foto profil Virgo Bertrando Collin" />
+            <span class="person-name">VIRGO BC</span><span class="info-dot">i</span>
+          </button>
+        </div>
+      </div>
+
+      <button class="next-button" id="toGallery">Masuk ke pameran <span>↗</span></button>
+    </section>
+
+    <!-- Halaman 3: galeri generasi. Kartu dibuat oleh script.js dari array GENERATIONS. -->
+    <section id="gallery" class="screen gallery-screen">
+      <div class="gallery-heading">
+        <p class="eyebrow">HILUX THROUGH THE YEARS</p>
+        <h2>Delapan generasi.<br /><em>Satu semangat.</em></h2>
+        <p>Pilih salah satu kendaraan untuk membuka cerita di balik generasinya.</p>
+      </div>
+
+      <div class="gallery-floor">
+        <div class="gallery-wall">
+          <span>THE HILUX COLLECTION</span><small>1968 — 2015+</small>
+        </div>
+
+        <div class="gallery-mode-switch" role="group" aria-label="Pilih tampilan galeri">
+          <span class="mode-label">TAMPILAN</span>
+          <button type="button" class="mode-button active" id="slideMode" aria-pressed="true">
+            ↔ Model geser
+          </button>
+          <button type="button" class="mode-button" id="choiceMode" aria-pressed="false">
+            ▦ Model pilihan
+          </button>
+        </div>
+
+        <div class="generation-carousel" id="generationCarousel" aria-label="Galeri generasi Toyota Hilux">
+          <button class="generation-arrow prev" id="generationPrev" type="button" aria-label="Generasi sebelumnya">
+            ‹
+          </button>
+          <div class="generation-viewport" id="generationViewport">
+            <div class="generation-grid" id="generationGrid"></div>
+          </div>
+          <button class="generation-arrow next" id="generationNext" type="button" aria-label="Generasi berikutnya">
+            ›
+          </button>
+        </div>
+
+        <div class="generation-navigation">
+          <span id="generationCounter">01 / 08</span>
+          <div class="generation-dots" id="generationDots" aria-label="Pilih generasi"></div>
+          <span class="swipe-hint">GESER UNTUK MENJELAJAH</span>
+        </div>
+      </div>
+
+      <button class="back-button" id="toWelcome">← Kembali ke awal</button>
+    </section>
+  </main>
+
+  <!-- Popup: profil pengunjung (halaman 2) dan "Jelajahi sejarah" (halaman 3) -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <section class="info-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Tutup">×</button>
+
+      <div class="modal-layout">
+        <figure class="modal-profile">
+          <img id="modalProfileImg" alt="" />
+        </figure>
+
+        <div class="modal-text">
+          <p class="eyebrow" id="modalEyebrow">PROFIL PENGUNJUNG</p>
+          <h2 id="modalTitle">Nama</h2>
+          <p class="modal-subtitle" id="modalSubtitle"></p>
+          <p id="modalDescription"></p>
+          <div class="modal-fact" id="modalFact"></div>
+
+          <div class="generation-modal-actions" id="generationModalActions" hidden>
+            <button type="button" class="narrator-toggle" id="narratorToggle" aria-pressed="false">
+              ♫ Narator: ON
+            </button>
+            <label class="narrator-volume" for="narratorVolume">
+              <span>VOLUME NARATOR</span>
+              <input id="narratorVolume" type="range" min="0" max="1" step="0.01" value="1"
+                aria-label="Volume narator" />
+              <output id="narratorVolumeValue" for="narratorVolume">100%</output>
+            </label>
+          </div>
+        </div>
+
+        <aside class="modal-media generation-media" id="generationMedia" hidden>
+          <div class="media-tabs">
+            <button type="button" class="media-action active" id="photoToggle">▧ Galeri</button>
+            <button type="button" class="media-action" id="videoToggle">▶ Video</button>
+          </div>
+          <div class="media-panel" id="photoPanel" hidden>
+            <div class="photo-grid" id="photoGrid"></div>
+          </div>
+          <div class="media-panel" id="videoPanel" hidden>
+            <video id="generationVideo" controls playsinline preload="metadata"></video>
+            <div class="video-list" id="videoList"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <!-- Pemutar musik -->
+  <div class="music-player" id="musicPlayer" aria-label="Pemutar musik">
+    <button class="music-nav" id="musicPrev" type="button" aria-label="Lagu sebelumnya" title="Sebelumnya">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+        <path d="M6 5h2v14H6zM20 5v14L9 12z" />
+      </svg>
+    </button>
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Putar musik" title="Putar / jeda musik">
+      ▶
+    </button>
+    <button class="music-nav" id="musicNext" type="button" aria-label="Lagu berikutnya" title="Berikutnya">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+        <path d="M16 5h2v14h-2zM4 5v14l11-7z" />
+      </svg>
+    </button>
+
+    <div class="music-meta">
+      <strong><em class="music-title" id="musicTitle">MUSIK</em></strong>
+      <span id="musicStatus">Klik + Tambah musik</span>
+    </div>
+
+    <label class="volume-control" for="musicVolume">
+      VOL
+      <input id="musicVolume" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Volume musik" />
+    </label>
+
+    <label class="music-upload" for="musicFile" title="Tambah lagu ke playlist">
+      + Tambah musik
+    </label>
+    <input id="musicFile" type="file" accept="audio/*" multiple hidden />
+  </div>
+
+  <!-- Finale: tombol video spesial. Muncul di halaman 3 setelah semua generasi dijelajahi. -->
+  <button type="button" class="finale-launch" id="finaleLaunch" hidden aria-label="Putar video penutup">
+    <video class="finale-launch-preview" src="assets/finale/finale-video.mp4#t=1" muted loop playsinline
+      preload="metadata" tabindex="-1" aria-hidden="true"></video>
+    <span class="finale-launch-ring" aria-hidden="true"></span>
+    <span class="finale-launch-icon" aria-hidden="true">▶</span>
+    <span class="finale-launch-label">VIDEO SPESIAL</span>
+  </button>
+
+  <div class="finale-overlay" id="finaleOverlay" hidden role="dialog" aria-modal="true" aria-label="Video penutup"
+    tabindex="-1">
+    <video class="finale-video" id="finaleVideo" src="assets/finale/finale-video.mp4" playsinline preload="auto"
+      disablepictureinpicture disableremoteplayback controlslist="nodownload noplaybackrate noremoteplayback"></video>
+    <div class="finale-state" id="finaleState" aria-hidden="true"><span>Ⅱ</span></div>
+
+    <!-- Credit Scene: muncul otomatis setelah video penutup selesai atau di-skip -->
+    <div class="credit-scene" id="creditScene" hidden aria-label="Credit Scene Tim Pembuat">
+      <div class="credit-vignette" aria-hidden="true"></div>
+      <div class="credit-roll" id="creditRoll">
+        <div class="credit-brand">
+          <img class="credit-logo" src="assets/toyota-logo.png" alt="Logo Toyota" />
+          <p class="eyebrow">VIRTUAL AUTOMOTIVE EXHIBITION • INDONESIA</p>
+          <h2>HILUX <em>HERITAGE</em></h2>
+          <p class="credit-tagline">Delapan generasi. Satu semangat. Sebuah legenda yang terus bergerak.</p>
+        </div>
+
+        <div class="credit-divider" aria-hidden="true"></div>
+
+        <div class="credit-section">
+          <p class="credit-heading">TIM PENGEMBANG &amp; KREATOR</p>
+          <div class="credit-members">
+            <article class="credit-member">
+              <img class="credit-avatar" src="assets/profile-yedtro.png" alt="Foto Yedtro Yosadrax" />
+              <div class="credit-member-info">
+                <h3>Yedtro Yosadrax</h3>
+                <span class="credit-role">Creative &amp; Exhibition Team</span>
+              </div>
+            </article>
+
+            <article class="credit-member">
+              <img class="credit-avatar" src="assets/profile-yandi.jpeg" alt="Foto Yandi Nawang" />
+              <div class="credit-member-info">
+                <h3>Yandi Nawang</h3>
+                <span class="credit-role">Creative &amp; Exhibition Team</span>
+              </div>
+            </article>
+
+            <article class="credit-member">
+              <img class="credit-avatar" src="assets/profile-virgo.jpeg" alt="Foto Virgo Bertrando Collin" />
+              <div class="credit-member-info">
+                <h3>Virgo Bertrando Collin</h3>
+                <span class="credit-role">Creative &amp; Exhibition Team</span>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="credit-divider" aria-hidden="true"></div>
+
+        <div class="credit-outro">
+          <p class="credit-thanks">TERIMA KASIH TELAH BERKUNJUNG</p>
+          <p class="credit-sub">Proyek Pameran Digital Toyota Hilux Heritage</p>
+        </div>
+      </div>
+
+      <button type="button" class="credit-replay" id="creditReplay" aria-label="Putar ulang credit scene">
+        ↻ Putar Ulang Credit
+      </button>
+    </div>
+
+    <button type="button" class="finale-skip" id="finaleSkip" aria-label="Tahan 5 detik untuk melewati video">
+      <svg viewBox="0 0 44 44" aria-hidden="true">
+        <circle class="skip-track" cx="22" cy="22" r="19" />
+        <circle class="skip-fill" id="finaleSkipFill" cx="22" cy="22" r="19" />
+      </svg>
+      <span class="skip-icon" aria-hidden="true">⏭</span>
+      <span class="skip-hint">Tahan 5 detik untuk skip</span>
+    </button>
+
+    <button type="button" class="finale-back" id="finaleBack" hidden>↩ Kembali ke awal</button>
+  </div>
+
+  <footer>HILUX HERITAGE <span>•</span> PROYEK PAMERAN DIGITAL</footer>
+
+  <!-- Daftar foto/video untuk mode tanpa server; dibuat oleh "node update-gallery.js". -->
+  <script src="assets/gallery/manifest.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
